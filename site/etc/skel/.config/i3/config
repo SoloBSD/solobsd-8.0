@@ -1,0 +1,170 @@
+# SoloBSD 8.0 - OpenBSD i3 configuration
+# Adapted from the original SoloBSD FreeBSD configuration
+
+# Modifier key: Super / Windows
+set $mod Mod4
+
+# Colors
+set $main #FF9933
+set $back #121212
+set $urg #BF6060
+set $arc #660000
+set $green #60BF60
+
+set $black #212121
+set $gray #424242
+set $accent #F0C674
+set $urgent #FF3D00
+
+# Font: use a font available in the standard X11 installation
+font pango:monospace 8
+
+# Mouse modifier
+floating_modifier $mod
+
+# Terminal
+bindsym $mod+Return exec xterm
+
+# Close focused window
+bindsym $mod+Shift+q kill
+
+# Application launcher
+bindsym $mod+d exec rofi -show drun
+
+# Focus navigation
+bindsym $mod+j focus left
+bindsym $mod+k focus down
+bindsym $mod+l focus up
+bindsym $mod+semicolon focus right
+
+# Alternative arrow-key navigation
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+# Split orientation
+bindsym $mod+h split h
+bindsym $mod+v split v
+
+# Fullscreen
+bindsym $mod+f fullscreen toggle
+
+# Container layout
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+
+# Floating windows
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+
+# Workspaces
+set $w1 1:WebBrowser
+set $w2 2:IRC
+set $w3 3:Email
+set $w4 4:Terminals
+set $w5 5:Music
+set $w6 6:
+set $w7 7:
+set $w8 8:
+set $w9 9:
+set $w10 10:
+
+# Switch workspace
+bindsym $mod+1 workspace $w1
+bindsym $mod+2 workspace $w2
+bindsym $mod+3 workspace $w3
+bindsym $mod+4 workspace $w4
+bindsym $mod+5 workspace $w5
+bindsym $mod+6 workspace $w6
+bindsym $mod+7 workspace $w7
+bindsym $mod+8 workspace $w8
+bindsym $mod+9 workspace $w9
+bindsym $mod+0 workspace $w10
+
+# Move windows between workspaces
+bindsym $mod+Shift+1 move container to workspace $w1
+bindsym $mod+Shift+2 move container to workspace $w2
+bindsym $mod+Shift+3 move container to workspace $w3
+bindsym $mod+Shift+4 move container to workspace $w4
+bindsym $mod+Shift+5 move container to workspace $w5
+bindsym $mod+Shift+6 move container to workspace $w6
+bindsym $mod+Shift+7 move container to workspace $w7
+bindsym $mod+Shift+8 move container to workspace $w8
+bindsym $mod+Shift+9 move container to workspace $w9
+bindsym $mod+Shift+0 move container to workspace $w10
+
+# Automatically assign applications
+assign [class="Firefox"] $w1
+assign [class="Hexchat"] $w2
+
+# Reload and restart i3
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+r restart
+
+# Exit i3
+bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'Exit SoloBSD?' -b 'Yes, exit i3' 'i3-msg exit'"
+#bindsym $mod+b exec sh -c "doas reboot"
+#bindsym $mod+p exec sh -c "doas shutdown -p now"
+
+# Resize mode
+mode "resize" {
+    bindsym Left resize shrink width 10 px or 10 ppt
+    bindsym Down resize grow height 10 px or 10 ppt
+    bindsym Up resize shrink height 10 px or 10 ppt
+    bindsym Right resize grow width 10 px or 10 ppt
+
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+
+bindsym $mod+r mode "resize"
+
+# Window appearance
+new_window pixel 3
+for_window [class="^.*"] border pixel 0
+
+# Window colors
+client.focused          #FF9933 #121212 #FFFFFF #FF9933 #FF9933
+client.focused_inactive #424242 #212121 #CCCCCC #424242 #424242
+client.unfocused        #212121 #121212 #999999 #212121 #212121
+client.urgent           #FF3D00 #BF6060 #FFFFFF #FF3D00 #FF3D00
+client.placeholder      #212121 #121212 #FFFFFF #212121 #212121
+client.background       #121212
+
+# i3bar
+bar {
+    position bottom
+    status_command i3status
+    font pango:monospace 8
+
+    colors {
+        background #2F343F
+        separator #FF9933
+        statusline #F0C674
+
+        focused_workspace  #2F343F #2F343F #F3F4F5
+        active_workspace   #212121 #212121 #FF9933
+        inactive_workspace #2F343F #2F343F #676E7D
+        urgent_workspace   #E53935 #E53935 #F3F4F5
+    }
+}
+
+# Gaps
+smart_gaps on
+gaps inner 20
+gaps outer 20
+
+# Startup applications
+exec --no-startup-id dunst
+
+# Wallpaper
+exec_always --no-startup-id feh --bg-scale ~/Pictures/wallpaper.jpg
+
+# Audio controls - OpenBSD sndio
+bindsym XF86AudioRaiseVolume exec sndioctl output.level=+0.05
+bindsym XF86AudioLowerVolume exec sndioctl output.level=-0.05
+bindsym XF86AudioMute exec sndioctl output.mute=!
+
+# Lock screen shortcut intentionally omitted until i3lock is installed.

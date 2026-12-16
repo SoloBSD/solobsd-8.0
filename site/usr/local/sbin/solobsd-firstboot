@@ -1,0 +1,46 @@
+#!/bin/ksh
+
+PATH=/sbin:/bin:/usr/sbin:/usr/bin:/usr/local/sbin:/usr/local/bin
+export PATH
+
+LOG=/var/log/solobsd-firstboot.log
+PACKAGES=/etc/solobsd-packages
+
+exec >>"$LOG" 2>&1
+
+echo "===== SoloBSD first boot: $(date) ====="
+
+if [ ! -s /etc/installurl ]; then
+    echo "ERROR: /etc/installurl is missing or empty."
+    exit 1
+fi
+
+if [ ! -r "$PACKAGES" ]; then
+    echo "ERROR: package list not found."
+    exit 1
+fi
+
+failed=0
+
+while IFS= read -r package; do
+    case "$package" in
+        ""|\#*) continue ;;
+    esac
+
+    echo "Installing: $package"
+
+    if ! pkg_add -I "$package"; then
+        echo "ERROR: package installation failed: $package"
+        failed=1
+    fi
+done < "$PACKAGES"
+
+if [ "$failed" -ne 0 ]; then
+    echo "Some packages failed. Review $LOG and retry manually."
+    exit 1
+fi
+
+rcctl enable xenodm
+
+echo "SoloBSD first boot completed successfully."
+exit 0

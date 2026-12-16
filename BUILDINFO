@@ -1,0 +1,42 @@
+SoloBSD 8.0 — Release Build Information
+========================================
+
+Project:       SoloBSD
+Version:       8.0
+Architecture:  amd64
+Base system:   OpenBSD 8.0
+Release date:  2026-12-16
+Edition:       i3 Desktop
+
+Installation image:
+  File:        solobsd-8.0-amd64-offline.img
+  Size:        1.5 GB
+  SHA256:      20a1ff5aee703e7e3bc489204f63c2da3e20e6845a819e33287391ef191bd6f6
+
+Custom installation set:
+  File:        site80.tgz
+  Size:        74.9 KB
+  SHA256:      704b908411f1848ce386f0aa268d06ea07a033132a57b72d5c179e7057eb65f4
+
+Desktop environment:
+  Window manager: i3
+  Status bar:     i3status
+  Launcher:       Rofi
+  Compositor:     Picom
+  Notifications:  Dunst
+
+Installation notes:
+  The installation image includes the OpenBSD installation sets
+  and the SoloBSD site80.tgz customization set.
+
+  Internet connectivity is required during first boot to download
+  the selected desktop packages.
+
+Upstream:
+  OpenBSD 8.0 — https://www.openbsd.org/
+
+Project:
+  SoloBSD — https://gopher.solobsd.org/
+
+SoloBSD is an independent community distribution and is not an
+official OpenBSD product.

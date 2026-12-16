@@ -1,0 +1,67 @@
+#!/bin/sh
+set -e
+
+echo "Configuring SoloBSD desktop defaults..."
+
+WALLPAPER="wallpaper.jpg"
+
+for homedir in /home/*; do
+    [ -d "$homedir" ] || continue
+
+    username=${homedir##*/}
+
+    if [ -f /etc/skel/.config/picom.conf ]; then
+        mkdir -p "$homedir/.config"
+        cp -p /etc/skel/.config/picom.conf "$homedir/.config/picom.conf"
+        chown "$username" "$homedir/.config/picom.conf"
+    fi
+
+    # Install i3 session configuration
+    if [ ! -e "$homedir/.xsession" ]; then
+        cp /etc/skel/.xsession "$homedir/.xsession"
+        chown "$username" "$homedir/.xsession"
+    fi
+
+    # Install desktop configuration directories
+    for desktopdir in i3 i3status rofi; do
+        if [ ! -d "$homedir/.config/$desktopdir" ] &&
+           [ -d "/etc/skel/.config/$desktopdir" ]; then
+            mkdir -p "$homedir/.config"
+            cp -Rp "/etc/skel/.config/$desktopdir" "$homedir/.config/"
+            chown -R "$username" "$homedir/.config/$desktopdir"
+        fi
+    done
+
+    # Install SoloBSD wallpaper
+    if [ -f "/etc/skel/Pictures/$WALLPAPER" ]; then
+        mkdir -p "$homedir/Pictures"
+        cp -p "/etc/skel/Pictures/$WALLPAPER" "$homedir/Pictures/"
+        chown "$username" "$homedir/Pictures/$WALLPAPER"
+    fi
+done
+
+# Ensure first-boot script is executable
+if [ -f /etc/rc.firsttime ]; then
+    chmod 700 /etc/rc.firsttime
+fi
+
+# Disable xconsole during graphical login
+XSETUP="/etc/X11/xenodm/Xsetup_0"
+
+if [ -f "$XSETUP" ]; then
+    if grep -q '/bin/xconsole -geometry' "$XSETUP"; then
+        awk '
+        /\/bin\/xconsole -geometry/ && !/^[[:space:]]*#/ {
+            print "# " $0
+            next
+        }
+        { print }
+        ' "$XSETUP" > "${XSETUP}.solobsd-tmp"
+
+        cp "${XSETUP}.solobsd-tmp" "$XSETUP"
+        rm -f "${XSETUP}.solobsd-tmp"
+    fi
+fi
+
+echo "SoloBSD desktop defaults configured."
+exit 0

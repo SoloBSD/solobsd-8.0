@@ -1,0 +1,4 @@
+#!/bin/sh
+
+# SoloBSD 8.0 first boot
+/usr/local/sbin/solobsd-firstboot

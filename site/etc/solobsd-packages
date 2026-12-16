@@ -1,0 +1,18 @@
+# SoloBSD 8.0 amd64 desktop package selection
+# Original SoloBSD choices retained where available.
+firefox
+hexchat
+git
+i3
+i3status
+rofi
+picom
+dunst
+scrot
+feh
+
+#Fonts
+noto-fonts
+powerline-fonts
+roboto-fonts
+ubuntu-fonts
