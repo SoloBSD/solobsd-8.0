@@ -1,5 +1,7 @@
 # SoloBSD 8.0 — Community Edition
 
+![SoloBSD 8.0 — OpenBSD 8.0 amd64 i3 Desktop](solobsd-8.0-banner.png)
+
 **Architecture:** amd64  
 **Base system:** OpenBSD 8.0  
 **Desktop:** i3  
