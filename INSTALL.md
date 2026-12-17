@@ -19,7 +19,7 @@ Before starting, make sure you have:
 
 Download the following file from the SoloBSD 8.0 release directory:
 
-`solobsd-8.0-amd64-offline.img`
+`solobsd-8.0-amd64.img`
 
 Verify its SHA256 checksum against the value published in the release's SoloBSD checksum file before using it.
 
@@ -40,7 +40,7 @@ Unmount any mounted partitions on the USB drive, then write the image:
 
 ```sh
 sudo umount /dev/sdX*
-sudo dd if=solobsd-8.0-amd64-offline.img \
+sudo dd if=solobsd-8.0-amd64.img \
     of=/dev/sdX bs=4M status=progress conv=fsync
 ```
 
@@ -59,7 +59,7 @@ dmesg | tail
 Unmount any mounted filesystems on the USB drive, then write the image:
 
 ```sh
-doas dd if=solobsd-8.0-amd64-offline.img \
+doas dd if=solobsd-8.0-amd64.img \
     of=/dev/rsdXc bs=1m
 ```
 

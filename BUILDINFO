@@ -9,7 +9,7 @@ Release date:  2026-12-17
 Edition:       i3 Desktop
 
 Installation image:
-  File:        solobsd-8.0-amd64-offline.img
+  File:        solobsd-8.0-amd64.img
   Size:        1.5 GB
   SHA256:      cf033dbc2919911026eabd74e6fb5b132f7bab76c74d2d73cfd3623b32041f5d
 
