@@ -31,12 +31,9 @@ File included in SoloBSD:
 
 `etc/skel/Pictures/wallpaper.jpg`
 
-The image corresponds to an asset present in the original SoloBSD dotfiles repository:
+The wallpaper is based on an original photograph taken by the SoloBSD project maintainer. The image was prepared for the SoloBSD project and includes the SoloBSD wordmark.
 
-`14334277_1861802754047751_244991212_n.jpg`
-
-The original creator and licensing terms have not yet been independently established. No new ownership or licensing claim is made for
-this image.
+The underlying photograph is not a third-party asset. No third-party licensing restrictions apply to the original photograph.
 
 ## 4. Desktop software
 

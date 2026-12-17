@@ -5,18 +5,18 @@ Project:       SoloBSD
 Version:       8.0
 Architecture:  amd64
 Base system:   OpenBSD 8.0
-Release date:  2026-12-16
+Release date:  2026-12-17
 Edition:       i3 Desktop
 
 Installation image:
   File:        solobsd-8.0-amd64-offline.img
   Size:        1.5 GB
-  SHA256:      20a1ff5aee703e7e3bc489204f63c2da3e20e6845a819e33287391ef191bd6f6
+  SHA256:      cf033dbc2919911026eabd74e6fb5b132f7bab76c74d2d73cfd3623b32041f5d
 
 Custom installation set:
   File:        site80.tgz
-  Size:        74.9 KB
-  SHA256:      704b908411f1848ce386f0aa268d06ea07a033132a57b72d5c179e7057eb65f4
+  Size:        291 KB
+  SHA256:      57ff67e74b6ff0c295ea06e175013e2bcab814f25efe5be7a5d4c98bee83be37
 
 Desktop environment:
   Window manager: i3

@@ -7,9 +7,6 @@
 /release/*.sha256
 /SHA256.SoloBSD
 
-# Wallpaper pending license/ownership confirmation
-/site/etc/skel/Pictures/wallpaper.jpg
-
 # Temporary and editor files
 *.tmp
 *~
